@@ -1,0 +1,386 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+body {
+    background: #1c0308;
+    color: #f8edd6;
+    font-family: Jost, sans-serif;
+    overflow-x: hidden
+}
+
+.xmas,
+.xmas-tear {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh
+}
+
+.xmas-tear>div:first-child {
+    min-height: inherit;
+    display: grid
+}
+
+.scene {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 90px 22px 110px;
+    text-align: center;
+    background: radial-gradient(circle at 50% 35%, #8c1527, #4a0814 55%, #1c0308)
+}
+
+.scene-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 40%, rgba(255, 200, 100, .18), transparent 45%)
+}
+
+.fairy-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px
+}
+
+.fairy-wire {
+    position: absolute;
+    top: 14px;
+    left: 0;
+    right: 0;
+    border-top: 1px solid #c99a4a88
+}
+
+.fairy-bulb {
+    position: absolute;
+    top: 16px;
+    width: 10px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffd67a;
+    box-shadow: 0 0 14px 4px #ffbc4088;
+    animation: twinkle 1.8s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i)*-.37s)
+}
+
+.fairy-bulb:nth-of-type(3n) {
+    background: #ff8a7a
+}
+
+.fairy-bulb:nth-of-type(4n) {
+    background: #a9e8a0
+}
+
+.snow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none
+}
+
+.snow-flake {
+    position: absolute;
+    top: -10px;
+    width: calc(7px*var(--fs));
+    height: calc(7px*var(--fs));
+    border-radius: 50%;
+    background: #fff;
+    opacity: .75;
+    animation: fall linear infinite
+}
+
+.scene-inner {
+    position: relative;
+    max-width: 620px
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: .8s ease
+}
+
+.is-play .reveal {
+    opacity: 1;
+    transform: none;
+    transition-delay: var(--rd)
+}
+
+.scene-eyebrow {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    color: #e7bd68;
+    font-size: 15px
+}
+
+.scene-eyebrow span,
+.scene-ornament span {
+    width: 44px;
+    height: 1px;
+    background: #e7bd6888
+}
+
+.scene-script {
+    font: 400 clamp(58px, 14vw, 116px)/1.15 'Great Vibes', cursive;
+    color: #ffe5ac;
+    text-shadow: 0 0 30px #ffb84d66
+}
+
+.scene-sub {
+    font: italic 500 clamp(21px, 5vw, 28px) 'Cormorant Garamond', serif
+}
+
+.scene-ornament {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: #e7bd68;
+    font-size: 22px
+}
+
+.scene-msg {
+    font: 500 clamp(18px, 4.5vw, 22px)/1.65 'Cormorant Garamond', serif
+}
+
+.scene-sign {
+    display: flex;
+    flex-direction: column;
+    margin: 22px 0
+}
+
+.scene-sign-name {
+    font: 400 44px 'Great Vibes', cursive;
+    color: #ffe5ac
+}
+
+.scene-sign-handle {
+    font-size: 13px;
+    opacity: .7
+}
+
+.scene-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap
+}
+
+.wish-btn,
+.rewrap-btn,
+.open-btn {
+    font: 600 16px Jost, sans-serif;
+    cursor: pointer;
+    border-radius: 99px;
+    padding: 13px 26px;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center
+}
+
+.wish-btn,
+.open-btn {
+    background: linear-gradient(#ffe09a, #d79f35);
+    color: #3b0710;
+    border: 0;
+    box-shadow: 0 8px 24px #0006
+}
+
+.rewrap-btn {
+    background: none;
+    color: #f8edd6;
+    border: 1px solid #e7bd68
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px
+}
+
+.wish-badge {
+    --r: 44px;
+    position: absolute;
+    top: 70px;
+    right: 4%;
+    width: 110px;
+    height: 110px;
+    opacity: 0;
+    transition: opacity 1s 1.2s
+}
+
+.wish-badge.is-on {
+    opacity: 1
+}
+
+.wish-badge-ring {
+    position: absolute;
+    inset: 0;
+    animation: spin 20s linear infinite
+}
+
+.wish-badge-ch {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin: -7px 0 0 -4px;
+    width: 8px;
+    font-size: 11px;
+    line-height: 14px;
+    color: #e7bd68
+}
+
+.wish-badge-core {
+    position: absolute;
+    inset: 28px;
+    border: 1px solid #e7bd68;
+    border-radius: 50%;
+    display: grid;
+    place-content: center;
+    font-size: 13px;
+    color: #ffe5ac
+}
+
+.wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    touch-action: none
+}
+
+.half {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50.5%;
+    background: #14482f repeating-linear-gradient(45deg, transparent 0 28px, #ffffff0d 28px 56px);
+    transition: transform 1s cubic-bezier(.7, 0, .25, 1)
+}
+
+.left {
+    left: 0;
+    border-right: 14px solid #d4a33b
+}
+
+.right {
+    right: 0;
+    border-left: 14px solid #d4a33b
+}
+
+.open-btn {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap
+}
+
+.pull-hand {
+    position: fixed;
+    left: 50%;
+    top: 62%;
+    transform: translateX(-50%);
+    z-index: 21;
+    pointer-events: none;
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    font-size: 14px
+}
+
+.pull-hand-icon {
+    font-size: 30px;
+    animation: pull 1.5s ease-in-out infinite
+}
+
+.opened .wrap {
+    pointer-events: none;
+    visibility: hidden;
+    transition: visibility 0s 1s
+}
+
+.opened .left {
+    transform: translateX(-105%)
+}
+
+.opened .right {
+    transform: translateX(105%)
+}
+
+.opened .open-btn,
+.opened .pull-hand {
+    display: none
+}
+
+.spark {
+    position: fixed;
+    z-index: 30;
+    pointer-events: none;
+    color: #ffd67a
+}
+
+.whatsapp {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 40;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    text-decoration: none;
+    box-shadow: 0 8px 22px #0007
+}
+
+@media(max-width:700px) {
+    .wish-badge {
+        display: none
+    }
+}
+
+@keyframes twinkle {
+    to {
+        opacity: .4
+    }
+}
+
+@keyframes fall {
+    to {
+        transform: translate(var(--fx), 105vh)
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+@keyframes pull {
+    50% {
+        transform: translateX(34px)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        animation: none !important;
+        transition: none !important
+    }
+
+    .snow {
+        display: none
+    }
+}
